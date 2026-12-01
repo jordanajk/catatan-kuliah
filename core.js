@@ -74,7 +74,41 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) d = Object.assign(emptyDb(), JSON.parse(raw));
   } catch (e) { /* storage unavailable */ }
-  return ensureMyNotes(ensureMyCourses(d));
+  return applyNotePatches(ensureMyNotes(ensureMyCourses(d)));
+}
+
+/* Pembaruan sekali jalan untuk catatan bawaan yang sudah ada di browser:
+   ganti judul (hanya jika belum diubah), sisipkan kosakata di akhir catatan,
+   tambahkan soal baru, dan hapus catatan kosakata terpisah jika isinya masih asli. */
+function applyNotePatches(d) {
+  if (typeof NOTE_PATCH === 'undefined') return d;
+  d.myPatchesApplied = Array.isArray(d.myPatchesApplied) ? d.myPatchesApplied : [];
+  if (d.myPatchesApplied.includes(NOTE_PATCH.id)) return d;
+  const byId = (id) => d.notes.find((n) => n.id === id);
+  for (const [id, [oldTitle, newTitle]] of Object.entries(NOTE_PATCH.titles || {})) {
+    const n = byId(id);
+    if (n && n.title === oldTitle) n.title = newTitle;
+  }
+  for (const [id, text] of Object.entries(typeof VOCAB === 'undefined' ? {} : VOCAB)) {
+    const n = byId(id);
+    if (n && !n.content.includes(VOCAB_MARK)) n.content = n.content.replace(/\s+$/, '') + '\n\n' + text;
+  }
+  for (const [id, qs] of Object.entries(typeof VOCAB_QUESTIONS === 'undefined' ? {} : VOCAB_QUESTIONS)) {
+    if (!byId(id)) continue;
+    for (const q of qs) if (!d.questions.some((x) => x.id === q.id)) d.questions.push({ options: [], explanation: '', ...q, noteId: id });
+  }
+  if (NOTE_PATCH.moveAfter) {
+    const [a, b] = NOTE_PATCH.moveAfter.map(byId);
+    if (a && b && (a.createdAt || 0) <= (b.createdAt || 0)) a.createdAt = (b.createdAt || 0) + 1;
+  }
+  const rm = NOTE_PATCH.removeIfUnchanged;
+  const old = rm && byId(rm.id);
+  if (old && hash(old.content.replace(/\[[xX]\]/g, '[ ]')) === rm.fingerprint) {
+    d.notes = d.notes.filter((n) => n !== old);
+    d.questions = d.questions.filter((q) => q.noteId !== old.id);
+  }
+  d.myPatchesApplied.push(NOTE_PATCH.id);
+  return d;
 }
 
 /* Tambahkan catatan dari materi.js sekali saja; yang sudah pernah ditambahkan tidak diulang walau dihapus. */

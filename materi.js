@@ -6,7 +6,7 @@ const MY_NOTES = [
   {
     id: 'catatan-claude-01',
     course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
-    title: 'Pengantar: AI agent & empat demo Claude',
+    title: '1 · Pengantar: AI agent & empat demo Claude',
     content: `Ringkasan video pembuka kursus Claude Masterclass (pengajar: Ryan Ahmed). Kursus ini membahas tiga cara memakai Claude: chat, Cowork, dan Claude Code.
 
 ## Produk Claude yang dipelajari
@@ -60,7 +60,7 @@ Pengguna mengunggah foto makanan, lalu aplikasi memanggil sebuah **API** untuk m
   {
     id: 'catatan-claude-02',
     course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
-    title: 'Outline 8 modul Claude Masterclass',
+    title: '2 · Outline 8 modul Claude Masterclass',
     content: `Ringkasan video kerangka kursus. Outline lengkapnya tersedia sebagai file Excel di paket kursus. Setiap modul punya banyak latihan, jadi belajarnya sambil praktik.
 
 ## Modul 1 — Pengantar
@@ -129,54 +129,9 @@ Proyeknya adalah aplikasi **pelacak kalori** yang dibuat tanpa menulis satu bari
     ],
   },
   {
-    id: 'catatan-claude-03',
-    course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
-    title: 'Analogi cepat (ramah ADHD): Claude & AI agent',
-    content: `Versi singkat dan visual dari dua catatan sebelumnya. Satu istilah, satu gambaran.
-
-> Cara pakai: baca satu bagian saja (paling lama 3 menit), lalu langsung buka Flashcard 5 soal. Selesai, istirahat, ulangi bagian berikutnya.
-
-## Empat produk Claude
-- Claude Chat :: Teman pintar di WhatsApp: kamu tanya, dia jawab, tapi dia tidak bisa menyentuh barang-barangmu
-- Claude Cowork :: Asisten yang kamu beri kunci meja belajarmu: dia buka map, baca PDF, dan bikin file Excel langsung di situ
-- Claude Code :: Mandor bersama tim tukangnya: kamu cukup bilang mau rumah seperti apa, mereka yang memasang bata (kodenya)
-- Claude in Chrome :: Kurir ojol yang kamu suruh belanja: dia yang jalan ke toko online, kamu tinggal terima hasilnya
-
-## Cara kerja agen
-- AI agent :: Sopir yang menyetir sampai tujuan, sedangkan chatbot biasa cuma Google Maps yang memberi rute
-- Subtask :: Resep nasi goreng: tugas besar dipecah jadi iris bawang, panaskan minyak, masukkan nasi
-- Screenshot :: Main game sambil melihat layar: bertindak, lihat hasilnya, lalu koreksi langkah berikutnya
-- Prompt :: Pesanan di warung: makin detail (pedas level 3, telur setengah matang, tanpa acar), makin pas hasilnya
-- Skills :: Aplikasi di HP: agen memasang kemampuan baca PDF atau bikin Excel sesuai kebutuhan
-- API :: Pelayan restoran: aplikasi memesan lewat pelayan, dapur (program lain) memasak, pelayan membawa hasilnya kembali
-
-Trik **subtask** juga ampuh untuk otak ADHD: kalau tugas terasa terlalu besar, pecah sampai langkah pertamanya terasa gampang.
-
-## Alat-alat lanjutan
-- Plugin :: Starter pack: satu paket berisi beberapa skills dan perintah untuk satu bidang, misalnya finance
-- MCP :: Colokan USB universal: satu bentuk colokan supaya Claude bisa tersambung ke banyak alat
-- Slash command :: Tombol speed dial: satu ketukan untuk menjalankan alur kerja yang sudah disimpan
-- Plan mode :: Menggambar denah dulu sebelum membangun rumah
-- Normal mode :: Tukang yang selalu bertanya "boleh saya bongkar tembok ini?" sebelum bertindak
-- Auto-accept :: Menitipkan kunci rumah ke tukang lalu kamu pergi ngopi
-- Sub-agent :: Anggota kelompok yang diberi bagian khusus oleh ketua kelompok
-- Multi-agent :: Panitia acara kampus: divisi acara, konsumsi, dan humas bekerja bareng untuk satu acara
-
-## Dua hal yang wajib diingat
-Akurasi 90–95% itu seperti **GPS**: sangat membantu, tapi kamu tetap harus melihat jalan.
-Memberi kartu kredit ke agen sekarang ibarat memberi **PIN ATM** ke anak magang di minggu pertamanya.
-- Analisis sensitivitas :: Menggeser slider di game: kalau harga naik 10%, untungnya jadi berapa?
-- Brand voice :: Gaya chat-mu ke teman berbeda dengan gaya chat-mu ke dosen`,
-    questions: [
-      { id: 'q-claude-03-a', type: 'mc', prompt: 'Chatbot biasa itu seperti Google Maps yang memberi rute. Kalau AI agent seperti apa?', options: ['Sopir yang menyetir sampai tujuan', 'Peta kertas', 'Rambu lalu lintas', 'Polisi yang mengatur jalan'], answer: 'Sopir yang menyetir sampai tujuan', explanation: 'Agen tidak hanya memberi tahu caranya, tetapi ikut mengerjakan sampai selesai.' },
-      { id: 'q-claude-03-b', type: 'mc', prompt: 'Mode Claude Code mana yang seperti "menitipkan kunci rumah ke tukang lalu pergi ngopi"?', options: ['Auto-accept', 'Plan mode', 'Normal mode', 'Slash command'], answer: 'Auto-accept', explanation: 'Perubahan langsung diterapkan tanpa minta persetujuan di setiap langkah.' },
-      { id: 'q-claude-03-c', type: 'tf', prompt: 'MCP bisa dibayangkan seperti colokan USB universal untuk menyambungkan Claude ke banyak alat.', answer: 'true', explanation: '' },
-    ],
-  },
-  {
     id: 'catatan-claude-04',
     course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
-    title: 'Tips sukses & rencana belajar (ramah ADHD)',
+    title: '3 · Tips sukses & rencana belajar (ramah ADHD)',
     content: `> TL;DR: jangan cuma nonton. Pasang alatnya, kerjakan latihannya, dan simpan hasilnya jadi portofolio.
 
 ## Kursus ini dalam 10 detik
@@ -228,20 +183,90 @@ Sertifikat diambil dengan mengklik ikon **piala hijau** setelah semua modul, pro
     ],
   },
   {
-    id: 'catatan-claude-05',
+    id: 'catatan-claude-03',
     course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
-    title: 'Kosakata sulit (ramah ADHD): 30 kata dari materi Claude',
-    content: `> Cara pakai: satu bagian per hari (6 kata saja). Baca, lalu buka Flashcard. Kata yang sudah hafal tidak usah diulang-ulang, aplikasinya yang mengatur.
+    title: 'Bonus · Analogi cepat materi 1–2 (ramah ADHD)',
+    content: `Versi singkat dan visual dari dua catatan sebelumnya. Satu istilah, satu gambaran.
 
-## Target harian
-- [ ] Hari 1: Kata kerja
-- [ ] Hari 2: Kata sifat
-- [ ] Hari 3: Istilah bisnis
-- [ ] Hari 4: Istilah teknis
-- [ ] Hari 5: Frasa sehari-hari
+> Cara pakai: baca satu bagian saja (paling lama 3 menit), lalu langsung buka Flashcard 5 soal. Selesai, istirahat, ulangi bagian berikutnya.
 
-## Bagian 1 — Kata kerja (melakukan sesuatu)
+## Empat produk Claude
+- Claude Chat :: Teman pintar di WhatsApp: kamu tanya, dia jawab, tapi dia tidak bisa menyentuh barang-barangmu
+- Claude Cowork :: Asisten yang kamu beri kunci meja belajarmu: dia buka map, baca PDF, dan bikin file Excel langsung di situ
+- Claude Code :: Mandor bersama tim tukangnya: kamu cukup bilang mau rumah seperti apa, mereka yang memasang bata (kodenya)
+- Claude in Chrome :: Kurir ojol yang kamu suruh belanja: dia yang jalan ke toko online, kamu tinggal terima hasilnya
+
+## Cara kerja agen
+- AI agent :: Sopir yang menyetir sampai tujuan, sedangkan chatbot biasa cuma Google Maps yang memberi rute
+- Subtask :: Resep nasi goreng: tugas besar dipecah jadi iris bawang, panaskan minyak, masukkan nasi
+- Screenshot :: Main game sambil melihat layar: bertindak, lihat hasilnya, lalu koreksi langkah berikutnya
+- Prompt :: Pesanan di warung: makin detail (pedas level 3, telur setengah matang, tanpa acar), makin pas hasilnya
+- Skills :: Aplikasi di HP: agen memasang kemampuan baca PDF atau bikin Excel sesuai kebutuhan
+- API :: Pelayan restoran: aplikasi memesan lewat pelayan, dapur (program lain) memasak, pelayan membawa hasilnya kembali
+
+Trik **subtask** juga ampuh untuk otak ADHD: kalau tugas terasa terlalu besar, pecah sampai langkah pertamanya terasa gampang.
+
+## Alat-alat lanjutan
+- Plugin :: Starter pack: satu paket berisi beberapa skills dan perintah untuk satu bidang, misalnya finance
+- MCP :: Colokan USB universal: satu bentuk colokan supaya Claude bisa tersambung ke banyak alat
+- Slash command :: Tombol speed dial: satu ketukan untuk menjalankan alur kerja yang sudah disimpan
+- Plan mode :: Menggambar denah dulu sebelum membangun rumah
+- Normal mode :: Tukang yang selalu bertanya "boleh saya bongkar tembok ini?" sebelum bertindak
+- Auto-accept :: Menitipkan kunci rumah ke tukang lalu kamu pergi ngopi
+- Sub-agent :: Anggota kelompok yang diberi bagian khusus oleh ketua kelompok
+- Multi-agent :: Panitia acara kampus: divisi acara, konsumsi, dan humas bekerja bareng untuk satu acara
+
+## Dua hal yang wajib diingat
+Akurasi 90–95% itu seperti **GPS**: sangat membantu, tapi kamu tetap harus melihat jalan.
+Memberi kartu kredit ke agen sekarang ibarat memberi **PIN ATM** ke anak magang di minggu pertamanya.
+- Analisis sensitivitas :: Menggeser slider di game: kalau harga naik 10%, untungnya jadi berapa?
+- Brand voice :: Gaya chat-mu ke teman berbeda dengan gaya chat-mu ke dosen`,
+    questions: [
+      { id: 'q-claude-03-a', type: 'mc', prompt: 'Chatbot biasa itu seperti Google Maps yang memberi rute. Kalau AI agent seperti apa?', options: ['Sopir yang menyetir sampai tujuan', 'Peta kertas', 'Rambu lalu lintas', 'Polisi yang mengatur jalan'], answer: 'Sopir yang menyetir sampai tujuan', explanation: 'Agen tidak hanya memberi tahu caranya, tetapi ikut mengerjakan sampai selesai.' },
+      { id: 'q-claude-03-b', type: 'mc', prompt: 'Mode Claude Code mana yang seperti "menitipkan kunci rumah ke tukang lalu pergi ngopi"?', options: ['Auto-accept', 'Plan mode', 'Normal mode', 'Slash command'], answer: 'Auto-accept', explanation: 'Perubahan langsung diterapkan tanpa minta persetujuan di setiap langkah.' },
+      { id: 'q-claude-03-c', type: 'tf', prompt: 'MCP bisa dibayangkan seperti colokan USB universal untuk menyambungkan Claude ke banyak alat.', answer: 'true', explanation: '' },
+    ],
+  },
+];
+
+/* ---------- Kosakata sulit per materi (ditaruh di akhir catatannya) ---------- */
+const VOCAB_MARK = '## Kosakata sulit';
+const VOCAB = {
+  'catatan-claude-01': `## Kosakata sulit
+> Kata bahasa Inggris dari video ini. Baca sekali, lalu biarkan Flashcard yang mengulang.
+- on your behalf :: Atas namamu; agen bertindak mewakili kamu, seperti teman yang kamu titipi belanja
+- agentic :: Bersifat seperti agen, yaitu bisa mengambil tindakan sendiri, bukan hanya menjawab
 - leverage :: Memanfaatkan sesuatu supaya hasilnya berlipat, seperti memakai dongkrak untuk mengangkat mobil
+- institutional :: Setara standar lembaga besar seperti bank dan perusahaan investasi
+- dynamic :: Ikut berubah otomatis; model keuangan dinamis langsung menghitung ulang saat asumsinya diganti
+- under experimentation :: Masih tahap uji coba, jadi belum sepenuhnya bisa diandalkan
+Contoh: The agent books the hotel **on your behalf**.
+Contoh: The financial model is **dynamic**, so every number updates automatically.`,
+
+  'catatan-claude-02': `## Kosakata sulit
+> Kata bahasa Inggris dari video ini. Baca sekali, lalu biarkan Flashcard yang mengulang.
+- fundamentals :: Dasar-dasar yang wajib dipahami sebelum masuk ke materi lanjutan
+- shift gears :: Ganti fokus atau topik, seperti pindah gigi saat naik motor
+- forecasting :: Meramalkan angka di masa depan, misalnya penjualan, berdasarkan data
+- intimidating :: Terdengar menakutkan atau bikin minder padahal belum dicoba
+- competitor analysis :: Membandingkan produk dan strategi pesaing untuk mencari celah
+Contoh: In module 3 we **shift gears** from Cowork to Claude chat.
+Contoh: The plugin names sound **intimidating**, but they are simple to use.`,
+
+  'catatan-claude-04': `## Kosakata sulit
+> Dibagi kecil-kecil. Satu kelompok sekali duduk sudah cukup.
+
+### Dari video tips
+- get the most out of :: Mendapat manfaat sebanyak-banyaknya dari sesuatu
+- passively :: Secara pasif, hanya menerima tanpa ikut aktif mencoba
+- showcase :: Memamerkan karya supaya dilihat orang, seperti etalase toko
+- maximize your reach :: Memperluas jangkauan supaya karyamu dilihat lebih banyak orang
+- playback :: Pemutaran ulang video atau audio
+- resolution :: Tingkat ketajaman gambar; 1080p artinya 1080 baris piksel
+Contoh: Please don't **passively** watch the videos.
+Contoh: Share your work on LinkedIn to **maximize your reach**.
+
+### Dari deskripsi kursus: kata kerja
 - orchestrate :: Mengatur banyak bagian supaya bekerja serempak, seperti dirigen yang memimpin orkestra
 - scaffold :: Membuat kerangka awal sebuah aplikasi, seperti perancah bambu sebelum gedung dibangun
 - deploy :: Merilis aplikasi supaya bisa dipakai orang lain secara online
@@ -250,51 +275,61 @@ Sertifikat diambil dengan mengklik ikon **piala hijau** setelah semua modul, pro
 Contoh: Claude Code can **scaffold** a full website in minutes.
 Contoh: After testing, we **deploy** the app so everyone can use it.
 
-## Bagian 2 — Kata sifat (menjelaskan sesuatu)
+### Dari deskripsi kursus: sifat dan frasa
 - autonomous :: Bisa bekerja sendiri tanpa terus-menerus diarahkan
-- dynamic :: Ikut berubah otomatis; model keuangan dinamis langsung menghitung ulang saat asumsinya diganti
-- passively :: Secara pasif, hanya menerima tanpa ikut aktif mencoba
 - comprehensive :: Lengkap dan menyeluruh, tidak ada bagian yang terlewat
-- institutional :: Setara standar lembaga besar seperti bank dan perusahaan investasi
 - end-to-end :: Dari awal sampai akhir tanpa putus, seperti kereta dari stasiun pertama sampai terakhir
-Contoh: Please don't **passively** watch the videos.
+- sit out :: Tidak ikut serta, hanya menonton dari pinggir lapangan
+- stay ahead :: Tetap selangkah di depan orang lain
+- hands-on :: Langsung praktik, bukan hanya membaca teori
 Contoh: An **autonomous** agent can finish the task on its own.
 
-## Bagian 3 — Istilah bisnis
+### Dari deskripsi kursus: bisnis
 - solopreneur :: Orang yang membangun dan menjalankan bisnis sendirian
 - unicorn :: Startup yang nilainya mencapai 1 miliar dolar atau lebih
 - MVP :: Minimum Viable Product, versi paling sederhana sebuah produk yang sudah bisa dipakai untuk diuji
-- forecasting :: Meramalkan angka di masa depan, misalnya penjualan, berdasarkan data
 - compliance :: Kepatuhan pada aturan, hukum, atau standar yang berlaku
 - workflow :: Urutan langkah kerja yang dilakukan berulang
-Contoh: A one-person **unicorn** is a billion-dollar company run by one founder with AI.
 Contoh: Founders can build an **MVP** in days instead of months.
 
-## Bagian 4 — Istilah teknis
+### Dari deskripsi kursus: teknis
 - full-stack :: Mencakup tampilan depan (frontend) sekaligus sistem di belakangnya (backend)
 - terminal :: Jendela tempat mengetik perintah teks langsung ke komputer
 - repository :: Folder proyek kode beserta riwayat semua perubahannya, seperti repo aplikasi Catatan Kuliah ini
 - refactoring :: Merapikan isi kode tanpa mengubah fungsinya, seperti merapikan lemari tanpa membuang baju
-- playback :: Pemutaran ulang video atau audio
-- resolution :: Tingkat ketajaman gambar; 1080p artinya 1080 baris piksel
-Contoh: Claude Code runs inside the **terminal**.
-Contoh: We clean up messy code through **refactoring**.
+Contoh: We clean up messy code through **refactoring**.`,
+};
 
-## Bagian 5 — Frasa sehari-hari
-- get the most out of :: Mendapat manfaat sebanyak-banyaknya dari sesuatu
-- shift gears :: Ganti fokus atau topik, seperti pindah gigi saat naik motor
-- sit out :: Tidak ikut serta, hanya menonton dari pinggir lapangan
-- maximize your reach :: Memperluas jangkauan supaya karyamu dilihat lebih banyak orang
-- stay ahead :: Tetap selangkah di depan orang lain
-- hands-on :: Langsung praktik, bukan hanya membaca teori
-Contoh: In module 3 we **shift gears** from Cowork to Claude chat.
-Contoh: Share your work on LinkedIn to **maximize your reach**.`,
-    questions: [
-      { id: 'q-claude-05-a', type: 'mc', prompt: '"Please don\'t passively watch the videos." Maksud kalimat ini adalah…', options: ['Jangan cuma menonton tanpa ikut mencoba', 'Jangan menonton videonya terlalu cepat', 'Jangan menonton videonya sendirian', 'Jangan melewatkan satu video pun'], answer: 'Jangan cuma menonton tanpa ikut mencoba', explanation: 'Passively = pasif, hanya menerima.' },
-      { id: 'q-claude-05-b', type: 'mc', prompt: '"Now we\'re going to shift gears to Claude Code." Maksudnya…', options: ['Sekarang kita pindah ke topik Claude Code', 'Sekarang kita mempercepat video', 'Sekarang kita memperbaiki Claude Code', 'Sekarang kita mengulang materi Claude Code'], answer: 'Sekarang kita pindah ke topik Claude Code', explanation: 'Shift gears = ganti fokus, seperti pindah gigi motor.' },
-      { id: 'q-claude-05-c', type: 'tf', prompt: 'Deploy artinya mencari dan memperbaiki kesalahan di kode.', answer: 'false', explanation: 'Itu debug. Deploy = merilis aplikasi supaya bisa dipakai orang lain.' },
-      { id: 'q-claude-05-d', type: 'mc', prompt: 'Mana yang paling tepat untuk "most people are sitting it out"?', options: ['Kebanyakan orang tidak ikut ambil bagian', 'Kebanyakan orang sedang duduk belajar', 'Kebanyakan orang sudah keluar dari kursus', 'Kebanyakan orang menonton dengan serius'], answer: 'Kebanyakan orang tidak ikut ambil bagian', explanation: 'Sit out = tidak ikut serta, hanya menonton dari pinggir.' },
-      { id: 'q-claude-05-e', type: 'tf', prompt: 'Refactoring artinya merapikan kode tanpa mengubah fungsinya.', answer: 'true', explanation: '' },
-    ],
+const VOCAB_QUESTIONS = {
+  'catatan-claude-01': [
+    { id: 'q-vocab-01-a', type: 'mc', prompt: '"The agent books the hotel on your behalf." Maksudnya…', options: ['Agen memesan hotel atas namamu', 'Agen memesan hotel di sebelahmu', 'Agen memesan hotel untuk dirinya sendiri', 'Agen membatalkan pesanan hotelmu'], answer: 'Agen memesan hotel atas namamu', explanation: 'On your behalf = atas namamu, mewakili kamu.' },
+  ],
+  'catatan-claude-02': [
+    { id: 'q-vocab-02-a', type: 'mc', prompt: '"Now we\'re going to shift gears to Claude Code." Maksudnya…', options: ['Sekarang kita pindah ke topik Claude Code', 'Sekarang kita mempercepat video', 'Sekarang kita memperbaiki Claude Code', 'Sekarang kita mengulang materi Claude Code'], answer: 'Sekarang kita pindah ke topik Claude Code', explanation: 'Shift gears = ganti fokus, seperti pindah gigi motor.' },
+  ],
+  'catatan-claude-04': [
+    { id: 'q-vocab-04-a', type: 'mc', prompt: '"Please don\'t passively watch the videos." Maksud kalimat ini adalah…', options: ['Jangan cuma menonton tanpa ikut mencoba', 'Jangan menonton videonya terlalu cepat', 'Jangan menonton videonya sendirian', 'Jangan melewatkan satu video pun'], answer: 'Jangan cuma menonton tanpa ikut mencoba', explanation: 'Passively = pasif, hanya menerima.' },
+    { id: 'q-vocab-04-b', type: 'tf', prompt: 'Deploy artinya mencari dan memperbaiki kesalahan di kode.', answer: 'false', explanation: 'Itu debug. Deploy = merilis aplikasi supaya bisa dipakai orang lain.' },
+    { id: 'q-vocab-04-c', type: 'mc', prompt: 'Mana yang paling tepat untuk "most people are sitting it out"?', options: ['Kebanyakan orang tidak ikut ambil bagian', 'Kebanyakan orang sedang duduk belajar', 'Kebanyakan orang sudah keluar dari kursus', 'Kebanyakan orang menonton dengan serius'], answer: 'Kebanyakan orang tidak ikut ambil bagian', explanation: 'Sit out = tidak ikut serta, hanya menonton dari pinggir.' },
+    { id: 'q-vocab-04-d', type: 'tf', prompt: 'Refactoring artinya merapikan kode tanpa mengubah fungsinya.', answer: 'true', explanation: '' },
+  ],
+};
+
+// Pengguna baru langsung mendapat kosakata di dalam catatannya.
+for (const n of MY_NOTES) {
+  if (VOCAB[n.id]) n.content += '\n\n' + VOCAB[n.id];
+  if (VOCAB_QUESTIONS[n.id]) n.questions = [...(n.questions || []), ...VOCAB_QUESTIONS[n.id]];
+}
+
+/* Pembaruan sekali jalan untuk data yang sudah ada di browser (lihat applyNotePatches di core.js). */
+const NOTE_PATCH = {
+  id: 'vocab-merge-numbering-1',
+  titles: {
+    'catatan-claude-01': ['Pengantar: AI agent & empat demo Claude', '1 · Pengantar: AI agent & empat demo Claude'],
+    'catatan-claude-02': ['Outline 8 modul Claude Masterclass', '2 · Outline 8 modul Claude Masterclass'],
+    'catatan-claude-04': ['Tips sukses & rencana belajar (ramah ADHD)', '3 · Tips sukses & rencana belajar (ramah ADHD)'],
+    'catatan-claude-03': ['Analogi cepat (ramah ADHD): Claude & AI agent', 'Bonus · Analogi cepat materi 1–2 (ramah ADHD)'],
   },
-];
+  moveAfter: ['catatan-claude-03', 'catatan-claude-04'], // catatan bonus pindah ke paling bawah
+  removeIfUnchanged: { id: 'catatan-claude-05', fingerprint: '1ivlpkq' }, // catatan kosakata terpisah versi lama
+};
