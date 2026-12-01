@@ -483,3 +483,20 @@ dl.defs { margin: 1rem 0; border: 1px solid var(--border); border-radius: 10px; 
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .input::placeholder { text-transform: none; color: var(--faint); }
+
+/* Checklist */
+.note-body ul.tasks { list-style: none; padding-left: 0; }
+.note-body li.task { margin: 2px 0; }
+.note-body li.task label { display: flex; gap: 12px; align-items: flex-start; padding: 7px 10px; margin: 0 -10px; border-radius: 9px; cursor: pointer; transition: background .12s; }
+.note-body li.task label:hover { background: var(--hover); }
+.note-body li.task input { width: 18px; height: 18px; margin-top: 5px; flex-shrink: 0; cursor: pointer; }
+.note-body li.task input:checked + span { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--border-strong); }
+.note-body li.task input:disabled { cursor: default; }
+.task-bar { display: flex; gap: 14px; align-items: center; padding: 14px 18px; margin-bottom: 20px; }
+.task-bar > .ic { color: var(--accent); width: 22px; height: 22px; }
+.task-bar.done { background: var(--good-soft); border-color: transparent; }
+.task-bar.done > .ic { color: var(--good); }
+.task-bar .tb-main { flex: 1; min-width: 0; }
+.task-bar .tb-title { font-weight: 650; font-size: .92rem; margin-bottom: 8px; }
+.task-bar .progress { margin: 0; }
+.task-bar.done .progress > div { background: var(--good); }

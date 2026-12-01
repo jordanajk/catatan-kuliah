@@ -274,8 +274,28 @@ function viewNote(id) {
       ${qs.length ? `<div class="page-actions"><a class="btn" href="#/kuis?catatan=${id}&mode=flash">${ic('layers')} Flashcard</a>
         <a class="btn primary" href="#/kuis?catatan=${id}">${ic('play')} Kuis materi ini</a></div>` : ''}
     </div>
+    <div id="taskBar"></div>
     <article class="panel paper"><div class="note-body">${renderMd(n.content) || '<p class="muted">Catatan ini masih kosong.</p>'}</div></article>
   `, n.title);
+  // Checklist interaktif: centang langsung tersimpan ke isi catatan
+  const boxes = $$('.paper input[type=checkbox][data-line]');
+  const updTasks = () => {
+    if (!boxes.length) return;
+    const done = boxes.filter((b) => b.checked).length;
+    const all = done === boxes.length;
+    $('#taskBar').innerHTML = `<div class="panel task-bar ${all ? 'done' : ''}">${ic(all ? 'check-circle' : 'quiz')}
+      <div class="tb-main"><div class="tb-title">${all ? 'Checklist selesai semua' : `Checklist: ${done} dari ${boxes.length} selesai`}</div>
+      <div class="progress"><div style="width:${(done / boxes.length) * 100}%"></div></div></div></div>`;
+  };
+  boxes.forEach((b) => (b.onchange = () => {
+    const lines = n.content.split('\n');
+    const i = +b.dataset.line;
+    lines[i] = lines[i].replace(/\[[ xX]\]/, b.checked ? '[x]' : '[ ]');
+    n.content = lines.join('\n');
+    save(); updTasks();
+    if (b.checked && boxes.every((x) => x.checked)) toast('Semua checklist selesai. Mantap!');
+  }));
+  updTasks();
   $('#delNote').onclick = async () => {
     if (!await confirmDialog('Hapus catatan?', `<strong>${esc(n.title)}</strong> dan soal-soalnya akan dihapus permanen.`)) return;
     db.notes = db.notes.filter((x) => x.id !== id);
@@ -316,6 +336,7 @@ function viewEditor(id, params) {
         <ul>
           <li><code>**kata penting**</code> → soal isian (kata itu dikosongkan)</li>
           <li><code>Istilah :: Definisi</code>, satu per baris → soal pilihan ganda dan tebak istilah</li>
+          <li>Checklist yang bisa dicentang: <code>- [ ] tugas</code></li>
           <li>Format lain: <code># Judul</code> <code>## Subjudul</code> <code>- poin</code> <code>1. nomor</code> <code>==stabilo==</code> <code>\`kode\`</code> <code>&gt; kutipan</code></li>
         </ul></details>
     </div></section>
@@ -357,6 +378,7 @@ function viewEditor(id, params) {
   const markDirty = () => { dirty = true; $('#saveStatus').textContent = 'Ada perubahan yang belum disimpan'; };
   const updatePreview = () => {
     $('#preview').innerHTML = renderMd(content.value) || '<p class="muted">Pratinjau muncul di sini.</p>';
+    $$('#preview input[type=checkbox]').forEach((b) => (b.disabled = true));
     const p = parseNote({ content: content.value });
     const cloze = p.sentences.reduce((s, x) => s + (x.match(/\*\*[^*]+\*\*/g) || []).length, 0);
     $('#autoCount').innerHTML = `${ic('spark')} Soal otomatis: <strong>${cloze}</strong> isian · <strong>${p.defs.length}</strong> definisi`;

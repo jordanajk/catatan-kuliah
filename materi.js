@@ -173,4 +173,58 @@ Memberi kartu kredit ke agen sekarang ibarat memberi **PIN ATM** ke anak magang 
       { id: 'q-claude-03-c', type: 'tf', prompt: 'MCP bisa dibayangkan seperti colokan USB universal untuk menyambungkan Claude ke banyak alat.', answer: 'true', explanation: '' },
     ],
   },
+  {
+    id: 'catatan-claude-04',
+    course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
+    title: 'Tips sukses & rencana belajar (ramah ADHD)',
+    content: `> TL;DR: jangan cuma nonton. Pasang alatnya, kerjakan latihannya, dan simpan hasilnya jadi portofolio.
+
+## Kursus ini dalam 10 detik
+- 187 video, total sekitar 25 jam.
+Artinya rata-rata satu video hanya sekitar **8 menit**, jadi pas untuk sekali duduk.
+Kalau belajar 30 menit sehari, kursus selesai dalam sekitar **50 hari**.
+- Tidak perlu bisa coding.
+- Kursusnya terus diperbarui. Tambahan terbaru: modul Claude Design.
+
+## 4 tips sukses dari pengajar
+- Learn by doing :: Jangan menonton pasif: pasang alatnya dan langsung coba sendiri
+- Latihan soal :: Kerjakan latihan tiap modul sendiri dulu, baru bandingkan dengan jawaban pengajar
+- Portofolio :: Kumpulan proyek nyata (aplikasi, landing page) yang bisa ditunjukkan ke pemberi kerja
+- Personal brand :: Membagikan hasil karya di LinkedIn supaya jangkauanmu lebih luas
+Menonton tanpa praktik itu seperti **nonton video renang** tanpa pernah masuk kolam.
+Kabar baiknya, aplikasi Catatan Kuliah ini sudah bisa jadi proyek **portofolio** pertamamu, karena dibuat dengan Claude Code.
+
+## Trik di Udemy
+- Kecepatan: klik tulisan 1x di kiri bawah video. Pilih 0.75x kalau terlalu cepat, atau 1.25x sampai 1.5x kalau materinya sudah familiar.
+- Banyak orang ADHD merasa lebih fokus di kecepatan sedikit lebih cepat. Coba 1.25x, lalu sesuaikan.
+Semua video direkam dalam kualitas **1080p**, dan kualitasnya bisa diatur lewat ikon gerigi.
+Sertifikat diambil dengan mengklik ikon **piala hijau** setelah semua modul, proyek, dan latihan selesai.
+- Pakai fitur Schedule learning time di Udemy untuk pengingat belajar harian.
+
+## Rencana minggu ini (centang kalau sudah)
+- [ ] Pasang Claude di laptop sebelum lanjut ke video berikutnya
+- [ ] Atur kecepatan video yang nyaman (mulai dari 1.25x)
+- [ ] Nyalakan pengingat belajar harian di Udemy
+- [ ] Buat folder bernama portofolio-claude untuk semua proyek
+- [ ] Catat aplikasi Catatan Kuliah ini sebagai proyek portofolio pertama
+- [ ] Tonton 2 video, lalu langsung buka Flashcard 5 soal
+
+## Yang akan kamu kuasai di akhir kursus
+- Claude Cowork untuk otomasi tugas finance, legal, marketing, analisis data, dan riset.
+- Claude Code untuk membangun dan merilis website serta aplikasi full-stack.
+- Agent Skills dan plugin, serta MCP untuk menyambungkan Claude ke Gmail, Slack, dan Salesforce.
+- Claude di Excel dan PowerPoint, termasuk model keuangan dan presentasi bermerek.
+- Subagent dan agent team untuk proyek besar dari riset sampai kirim email otomatis.
+- Claude Design untuk design system, slide, dan desain aplikasi mobile.
+- Context engineering :: Mengatur informasi apa saja yang diberikan ke Claude supaya hasilnya tepat sasaran
+- Vibe coding :: Membuat aplikasi dengan menjelaskan maunya dalam bahasa sehari-hari, lalu AI yang menulis kodenya
+- Dispatch mode :: Fitur untuk menjalankan otomasi Claude dari HP`,
+    questions: [
+      { id: 'q-claude-04-a', type: 'mc', prompt: 'Kursus ini punya 187 video dengan total sekitar 25 jam. Berapa rata-rata durasi satu video?', options: ['Sekitar 8 menit', 'Sekitar 2 menit', 'Sekitar 20 menit', 'Sekitar 45 menit'], answer: 'Sekitar 8 menit', explanation: '25 jam = 1.500 menit, dibagi 187 video ≈ 8 menit.' },
+      { id: 'q-claude-04-b', type: 'tf', prompt: 'Sertifikat sudah bisa didapat setelah menonton separuh kursus.', answer: 'false', explanation: 'Sertifikat didapat setelah semua modul, proyek, dan latihan selesai.' },
+      { id: 'q-claude-04-c', type: 'mc', prompt: 'Kalau pengajar terasa bicara terlalu cepat, kecepatan video berapa yang disarankan?', options: ['0.75x', '1.25x', '1.5x', '2x'], answer: '0.75x', explanation: '' },
+      { id: 'q-claude-04-d', type: 'mc', prompt: 'Di mana pengajar menyarankan kamu membagikan hasil karya untuk membangun personal brand?', options: ['LinkedIn', 'TikTok', 'Instagram', 'Facebook'], answer: 'LinkedIn', explanation: 'Pengajar bersedia membagikan ulang karya yang menandai akunnya.' },
+      { id: 'q-claude-04-e', type: 'tf', prompt: 'Untuk mengikuti kursus ini, kamu harus sudah punya pengalaman programming.', answer: 'false', explanation: 'Cukup punya laptop dan koneksi internet.' },
+    ],
+  },
 ];

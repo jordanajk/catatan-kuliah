@@ -124,33 +124,43 @@ function renderMd(src) {
   const out = [];
   let list = null, para = [], defs = [], inCode = false, code = [];
   const flushPara = () => { if (para.length) { out.push('<p>' + para.map(inline).join('<br>') + '</p>'); para = []; } };
-  const flushList = () => { if (list) { out.push(`<${list.type}>` + list.items.map((i) => `<li>${inline(i)}</li>`).join('') + `</${list.type}>`); list = null; } };
+  const TASK_RE = /^\[([ xX])\]\s+(.*)$/;
+  const item = ({ t, line }) => {
+    const tm = t.match(TASK_RE);
+    return tm ? `<li class="task"><label><input type="checkbox" data-line="${line}" ${tm[1] === ' ' ? '' : 'checked'}><span>${inline(tm[2])}</span></label></li>` : `<li>${inline(t)}</li>`;
+  };
+  const flushList = () => {
+    if (!list) return;
+    const tasks = list.items.some((i) => TASK_RE.test(i.t));
+    out.push(`<${list.type}${tasks ? ' class="tasks"' : ''}>` + list.items.map(item).join('') + `</${list.type}>`);
+    list = null;
+  };
   const flushDefs = () => { if (defs.length) { out.push('<dl class="defs">' + defs.map(([t, d]) => `<div class="def"><dt>${inline(t)}</dt><dd>${inline(d)}</dd></div>`).join('') + '</dl>'); defs = []; } };
   const flushAll = () => { flushPara(); flushList(); flushDefs(); };
 
-  for (const line of lines) {
+  lines.forEach((line, idx) => {
     if (/^```/.test(line)) {
       if (inCode) { out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>'); code = []; inCode = false; }
       else { flushAll(); inCode = true; }
-      continue;
+      return;
     }
-    if (inCode) { code.push(line); continue; }
+    if (inCode) { code.push(line); return; }
     let m;
-    if (!line.trim()) { flushAll(); continue; }
-    if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { flushAll(); const l = m[1].length + 1; out.push(`<h${l}>${inline(m[2])}</h${l}>`); continue; }
-    if ((m = line.match(/^>\s?(.*)$/))) { flushAll(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
-    if ((m = line.match(DEF_RE))) { flushPara(); flushList(); defs.push([m[1], m[2]]); continue; }
-    if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushDefs(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push(m[1]); continue; }
-    if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushDefs(); if (!list || list.type !== 'ol') { flushList(); list = { type: 'ol', items: [] }; } list.items.push(m[1]); continue; }
+    if (!line.trim()) { flushAll(); return; }
+    if ((m = line.match(/^(#{1,3})\s+(.*)$/))) { flushAll(); const l = m[1].length + 1; out.push(`<h${l}>${inline(m[2])}</h${l}>`); return; }
+    if ((m = line.match(/^>\s?(.*)$/))) { flushAll(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); return; }
+    if ((m = line.match(DEF_RE))) { flushPara(); flushList(); defs.push([m[1], m[2]]); return; }
+    if ((m = line.match(/^\s*[-*]\s+(.*)$/))) { flushPara(); flushDefs(); if (!list || list.type !== 'ul') { flushList(); list = { type: 'ul', items: [] }; } list.items.push({ t: m[1], line: idx }); return; }
+    if ((m = line.match(/^\s*\d+[.)]\s+(.*)$/))) { flushPara(); flushDefs(); if (!list || list.type !== 'ol') { flushList(); list = { type: 'ol', items: [] }; } list.items.push({ t: m[1], line: idx }); return; }
     flushList(); flushDefs(); para.push(line);
-  }
+  });
   if (inCode) out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
   flushAll();
   return out.join('\n');
 }
 
 /* ---------- Pembuatan soal ---------- */
-const stripMd = (s) => s.replace(/\*\*|==|`/g, '').replace(/^\s*(?:[-*]|\d+[.)]|#{1,3}|>)\s+/, '').trim();
+const stripMd = (s) => s.replace(/\*\*|==|`/g, '').replace(/^\s*(?:[-*]|\d+[.)]|#{1,3}|>)\s+/, '').replace(/^\[[ xX]\]\s+/, '').trim();
 
 function parseNote(n) {
   const defs = [], sentences = [];
