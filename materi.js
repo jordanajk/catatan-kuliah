@@ -227,4 +227,74 @@ Sertifikat diambil dengan mengklik ikon **piala hijau** setelah semua modul, pro
       { id: 'q-claude-04-e', type: 'tf', prompt: 'Untuk mengikuti kursus ini, kamu harus sudah punya pengalaman programming.', answer: 'false', explanation: 'Cukup punya laptop dan koneksi internet.' },
     ],
   },
+  {
+    id: 'catatan-claude-05',
+    course: { id: 'mk-claude-ai', code: '', name: 'Claude Masterclass (AI)', semester: 'Belajar mandiri', color: '#b83b7a' },
+    title: 'Kosakata sulit (ramah ADHD): 30 kata dari materi Claude',
+    content: `> Cara pakai: satu bagian per hari (6 kata saja). Baca, lalu buka Flashcard. Kata yang sudah hafal tidak usah diulang-ulang, aplikasinya yang mengatur.
+
+## Target harian
+- [ ] Hari 1: Kata kerja
+- [ ] Hari 2: Kata sifat
+- [ ] Hari 3: Istilah bisnis
+- [ ] Hari 4: Istilah teknis
+- [ ] Hari 5: Frasa sehari-hari
+
+## Bagian 1 — Kata kerja (melakukan sesuatu)
+- leverage :: Memanfaatkan sesuatu supaya hasilnya berlipat, seperti memakai dongkrak untuk mengangkat mobil
+- orchestrate :: Mengatur banyak bagian supaya bekerja serempak, seperti dirigen yang memimpin orkestra
+- scaffold :: Membuat kerangka awal sebuah aplikasi, seperti perancah bambu sebelum gedung dibangun
+- deploy :: Merilis aplikasi supaya bisa dipakai orang lain secara online
+- debug :: Mencari lalu memperbaiki kesalahan (bug) di dalam kode
+- synthesize :: Meramu banyak sumber informasi menjadi satu ringkasan utuh
+Contoh: Claude Code can **scaffold** a full website in minutes.
+Contoh: After testing, we **deploy** the app so everyone can use it.
+
+## Bagian 2 — Kata sifat (menjelaskan sesuatu)
+- autonomous :: Bisa bekerja sendiri tanpa terus-menerus diarahkan
+- dynamic :: Ikut berubah otomatis; model keuangan dinamis langsung menghitung ulang saat asumsinya diganti
+- passively :: Secara pasif, hanya menerima tanpa ikut aktif mencoba
+- comprehensive :: Lengkap dan menyeluruh, tidak ada bagian yang terlewat
+- institutional :: Setara standar lembaga besar seperti bank dan perusahaan investasi
+- end-to-end :: Dari awal sampai akhir tanpa putus, seperti kereta dari stasiun pertama sampai terakhir
+Contoh: Please don't **passively** watch the videos.
+Contoh: An **autonomous** agent can finish the task on its own.
+
+## Bagian 3 — Istilah bisnis
+- solopreneur :: Orang yang membangun dan menjalankan bisnis sendirian
+- unicorn :: Startup yang nilainya mencapai 1 miliar dolar atau lebih
+- MVP :: Minimum Viable Product, versi paling sederhana sebuah produk yang sudah bisa dipakai untuk diuji
+- forecasting :: Meramalkan angka di masa depan, misalnya penjualan, berdasarkan data
+- compliance :: Kepatuhan pada aturan, hukum, atau standar yang berlaku
+- workflow :: Urutan langkah kerja yang dilakukan berulang
+Contoh: A one-person **unicorn** is a billion-dollar company run by one founder with AI.
+Contoh: Founders can build an **MVP** in days instead of months.
+
+## Bagian 4 — Istilah teknis
+- full-stack :: Mencakup tampilan depan (frontend) sekaligus sistem di belakangnya (backend)
+- terminal :: Jendela tempat mengetik perintah teks langsung ke komputer
+- repository :: Folder proyek kode beserta riwayat semua perubahannya, seperti repo aplikasi Catatan Kuliah ini
+- refactoring :: Merapikan isi kode tanpa mengubah fungsinya, seperti merapikan lemari tanpa membuang baju
+- playback :: Pemutaran ulang video atau audio
+- resolution :: Tingkat ketajaman gambar; 1080p artinya 1080 baris piksel
+Contoh: Claude Code runs inside the **terminal**.
+Contoh: We clean up messy code through **refactoring**.
+
+## Bagian 5 — Frasa sehari-hari
+- get the most out of :: Mendapat manfaat sebanyak-banyaknya dari sesuatu
+- shift gears :: Ganti fokus atau topik, seperti pindah gigi saat naik motor
+- sit out :: Tidak ikut serta, hanya menonton dari pinggir lapangan
+- maximize your reach :: Memperluas jangkauan supaya karyamu dilihat lebih banyak orang
+- stay ahead :: Tetap selangkah di depan orang lain
+- hands-on :: Langsung praktik, bukan hanya membaca teori
+Contoh: In module 3 we **shift gears** from Cowork to Claude chat.
+Contoh: Share your work on LinkedIn to **maximize your reach**.`,
+    questions: [
+      { id: 'q-claude-05-a', type: 'mc', prompt: '"Please don\'t passively watch the videos." Maksud kalimat ini adalah…', options: ['Jangan cuma menonton tanpa ikut mencoba', 'Jangan menonton videonya terlalu cepat', 'Jangan menonton videonya sendirian', 'Jangan melewatkan satu video pun'], answer: 'Jangan cuma menonton tanpa ikut mencoba', explanation: 'Passively = pasif, hanya menerima.' },
+      { id: 'q-claude-05-b', type: 'mc', prompt: '"Now we\'re going to shift gears to Claude Code." Maksudnya…', options: ['Sekarang kita pindah ke topik Claude Code', 'Sekarang kita mempercepat video', 'Sekarang kita memperbaiki Claude Code', 'Sekarang kita mengulang materi Claude Code'], answer: 'Sekarang kita pindah ke topik Claude Code', explanation: 'Shift gears = ganti fokus, seperti pindah gigi motor.' },
+      { id: 'q-claude-05-c', type: 'tf', prompt: 'Deploy artinya mencari dan memperbaiki kesalahan di kode.', answer: 'false', explanation: 'Itu debug. Deploy = merilis aplikasi supaya bisa dipakai orang lain.' },
+      { id: 'q-claude-05-d', type: 'mc', prompt: 'Mana yang paling tepat untuk "most people are sitting it out"?', options: ['Kebanyakan orang tidak ikut ambil bagian', 'Kebanyakan orang sedang duduk belajar', 'Kebanyakan orang sudah keluar dari kursus', 'Kebanyakan orang menonton dengan serius'], answer: 'Kebanyakan orang tidak ikut ambil bagian', explanation: 'Sit out = tidak ikut serta, hanya menonton dari pinggir.' },
+      { id: 'q-claude-05-e', type: 'tf', prompt: 'Refactoring artinya merapikan kode tanpa mengubah fungsinya.', answer: 'true', explanation: '' },
+    ],
+  },
 ];
